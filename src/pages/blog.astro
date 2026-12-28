@@ -1,12 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import posts from "../data/blog.json";
+import interviews from "../data/interviews.json";
 
 const sources: Record<string, string> = {
   "qiita.com": "Qiita",
   "mobilus.hatenablog.com": "MOBILUS TECH BLOG",
+  "note.com": "vottia公式note",
 };
 const newestFirst = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const interviewsNewestFirst = [...interviews].sort((a, b) => b.date.localeCompare(a.date));
 ---
 <Layout title="ブログ" description="tariがQiitaとMOBILUS TECH BLOGで公開した記事の一覧です。">
   <header class="page-head"><h1>ブログ</h1></header>
@@ -19,6 +22,21 @@ const newestFirst = [...posts].sort((a, b) => b.date.localeCompare(a.date));
             <time class="row-meta" datetime={post.date.replaceAll("/", "-")}>{post.date}</time>
             <span class="row-source">{sources[host] ?? host}</span>
             <span class="row-title">{post.title}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  <h2 class="section-sub blog-interviews-head">インタビュー</h2>
+  <ul class="blog-list">
+    {interviewsNewestFirst.map(item => {
+      const host = new URL(item.href).hostname;
+      return (
+        <li>
+          <a class="row-link" href={item.href} target="_blank" rel="noopener noreferrer">
+            <time class="row-meta" datetime={item.date.replaceAll("/", "-")}>{item.date}</time>
+            <span class="row-source">{sources[host] ?? host}</span>
+            <span class="row-title">{item.title}</span>
           </a>
         </li>
       );
