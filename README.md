@@ -61,4 +61,14 @@ pnpm build
 pnpm preview
 ```
 
-[Cloudflare Pages の Astro ガイド](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/)に沿って Git リポジトリを接続する場合は、ビルドコマンドを `pnpm build`、出力先を `dist` に設定します。環境変数 `PNPM_VERSION` を `11.25.0` に設定するとローカルと同じバージョンを使えます。依存関係を変更したら `pnpm-lock.yaml` も一緒にコミットしてください。
+## Cloudflare Workers へのデプロイ
+
+[tari3.cc](https://tari3.cc/) は Cloudflare Workers の静的アセット配信を使います。Worker 名は `tari-portfolio` です。公開先は `wrangler.jsonc`、正規 URL は `astro.config.mjs` で指定しています。
+
+初回または認証が切れたときは `pnpm exec wrangler login` でログインします。プレビューを終了し、次のコマンドでビルドと本番への反映を行います。
+
+```sh
+pnpm run deploy
+```
+
+公開対象は `dist/` のみです。GitHub への push と本番デプロイは別の操作です。
