@@ -6,6 +6,7 @@ interface Props {
   variant: "talk" | "blog";
   href: string;
   thumbnail?: string;
+  logo?: string;
   title: string;
   date?: string;
   source?: string;
@@ -25,6 +26,11 @@ const width = variant === "blog" ? 320 : 720;
     {date && <time class="row-meta" datetime={date.replaceAll("/", "-")}>{date}</time>}
     {source && <span class="row-source">{source}</span>}
   </div>}
-  <span class="work-name">{title}</span>
+  {Astro.props.logo ? (
+    <div class="conference-name">
+      <img src={Astro.props.logo} alt="" width="56" height="56" />
+      <span class="work-name">{title}</span>
+    </div>
+  ) : <span class="work-name">{title}</span>}
   {description && <span class="summary">{description}</span>}
 </WorkCard>

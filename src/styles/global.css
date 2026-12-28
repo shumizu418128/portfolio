@@ -473,6 +473,25 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+.conference-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.conference-name img {
+  object-fit: contain;
+  padding: 5px;
+  background: white;
+  border-radius: 10px;
+}
+
+.logo-credit {
+  display: block;
+  margin-top: 48px;
+  color: var(--muted);
+}
+
 .media-meta {
   display: flex;
   align-items: baseline;
@@ -594,7 +613,7 @@ h2 {
   border-bottom: 1px solid var(--line);
 }
 
-.shell:has(.blog-list) .loop-pad {
+.shell:has(.media-card) .loop-pad {
   opacity: 0.18;
 }
 

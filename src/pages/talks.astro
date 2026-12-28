@@ -1,9 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import MediaCard from "../components/MediaCard.astro";
+import { getImage } from "astro:assets";
+import buriLogo from "../assets/burikaigi-2026.png";
 import { talks, hosted, ltHref, ltThumbnail } from "../data/talks.json";
 
 const newestFirst = [...talks].sort((a, b) => b.date.localeCompare(a.date));
+const logos: Record<string, string> = {
+  "pycon-2025": "/media/pycon-2025.ico",
+  "pycon-2026": "/media/pycon-2026.svg",
+  "burikaigi-2026": (await getImage({ src: buriLogo, width: 192, format: "webp" })).src,
+};
 ---
 <Layout title="登壇" description="tariのカンファレンス登壇、LT資料、主催イベントの一覧です。">
   <header class="page-head"><h1>登壇</h1></header>
@@ -11,7 +18,7 @@ const newestFirst = [...talks].sort((a, b) => b.date.localeCompare(a.date));
     <h2 class="section-sub">カンファレンス登壇</h2>
     {newestFirst.map(talk => (
       <MediaCard variant="talk" title={talk.name} description={talk.slide} date={talk.date}
-        href={talk.slideHref} thumbnail={talk.thumbnail} source="Docswell" />
+        href={talk.slideHref} thumbnail={talk.thumbnail} logo={logos[talk.id]} source="Docswell" />
     ))}
     <h2 class="section-sub">LT登壇</h2>
     <MediaCard variant="talk" title="DocswellでLTのスライド一覧を見る" href={ltHref} thumbnail={ltThumbnail} />
@@ -21,4 +28,8 @@ const newestFirst = [...talks].sort((a, b) => b.date.localeCompare(a.date));
         href={event.eventHref} thumbnail={event.thumbnail} source="connpass" />
     ))}
   </div>
+  <small class="logo-credit">
+    <a href="https://2026.pycon.jp/ja/logo">PyCon JP 2026 ロゴ</a> © PyCon JP 2026
+    (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
+  </small>
 </Layout>
