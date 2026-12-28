@@ -1,0 +1,45 @@
+{
+  "talks": [
+    {
+      "id": "pycon-2025",
+      "name": "PyCon JP 2025",
+      "year": "2025",
+      "date": "2025/09/27",
+      "kind": "カンファレンス",
+      "slide": "Flask-Babel webサイトのお手軽国際化対応",
+      "eventHref": "https://2025.pycon.jp/ja",
+      "slideHref": "https://www.docswell.com/s/shumizu418128/KVME62-2025-09-29-160141"
+    },
+    {
+      "id": "burikaigi-2026",
+      "name": "BuriKaigi 2026",
+      "year": "2026",
+      "date": "2026/01/09",
+      "kind": "カンファレンス",
+      "slide": "デジタル民主主義、政治抜きで。",
+      "eventHref": "https://toyama-eng.connpass.com/event/372229/",
+      "slideHref": "https://www.docswell.com/s/shumizu418128/KQXVYE-2026-01-08-221249"
+    },
+    {
+      "id": "pycon-2026",
+      "name": "PyCon JP 2026",
+      "year": "2026",
+      "date": "2026/08/22",
+      "kind": "カンファレンス",
+      "slide": "まじでpythonなんもわからん！を救う会",
+      "eventHref": "https://2026.pycon.jp/ja",
+      "slideHref": "https://www.docswell.com/s/shumizu418128/K8NLPX-2026-08-22-003035"
+    }
+  ],
+  "hosted": [
+    {
+      "id": "wakate-lt",
+      "name": "あつまれ！若手エンジニアのLT＆ゆるっと交流会",
+      "year": "2026",
+      "date": "2026/08/28",
+      "kind": "主催",
+      "eventHref": "https://mobilus.connpass.com/event/395464/"
+    }
+  ],
+  "ltHref": "https://www.docswell.com/user/shumizu418128"
+}

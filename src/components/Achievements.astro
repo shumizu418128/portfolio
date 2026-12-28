@@ -1,0 +1,10 @@
+---
+import type { Work } from "../works";
+interface Props { items: NonNullable<Work["data"]["achievements"]> }
+const { items } = Astro.props;
+---
+<ul class="achievements">
+  {items.map(item => (
+    <li>{typeof item === "string" ? item : <>{item.label}<strong class="metric">{item.value}</strong>{item.suffix}</>}</li>
+  ))}
+</ul>

@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import WorkCard from "../components/WorkCard.astro";
+import profile from "../data/profile.json";
+import { getWorks } from "../works";
+const works = await getWorks();
+---
+<Layout description="tariのポートフォリオ。GBBinfoをはじめとする作品、登壇資料、ブログを紹介します。">
+  <div class="home-view">
+    <section class="lead">
+      <img class="avatar" src="/media/tari.jpg" alt="" width="120" height="120" />
+      <h1 class="hero-name">{profile.name}</h1>
+      <ul class="links">
+        {profile.links.map(link => (
+          <li>
+            <a href={link.href} target="_blank" rel="noopener noreferrer">
+              <img src={`/media/${link.icon}`} alt="" width="23" height="23" />
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <div class="section-head">
+      <div class="section-title-row"><h2 class="section-title">作品一覧</h2></div>
+    </div>
+    <div class="shelf">{works.map(work => <WorkCard work={work} home />)}</div>
+  </div>
+</Layout>

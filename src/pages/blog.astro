@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import posts from "../data/blog.json";
+
+const sources: Record<string, string> = {
+  "qiita.com": "Qiita",
+  "mobilus.hatenablog.com": "MOBILUS TECH BLOG",
+};
+const newestFirst = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Layout title="ブログ" description="tariがQiitaとMOBILUS TECH BLOGで公開した記事の一覧です。">
+  <header class="page-head"><h1>ブログ</h1></header>
+  <ul class="blog-list">
+    {newestFirst.map(post => {
+      const host = new URL(post.href).hostname;
+      return (
+        <li>
+          <a class="row-link" href={post.href} target="_blank" rel="noopener noreferrer">
+            <time class="row-meta" datetime={post.date.replaceAll("/", "-")}>{post.date}</time>
+            <span class="row-source">{sources[host] ?? host}</span>
+            <span class="row-title">{post.title}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</Layout>

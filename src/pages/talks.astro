@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { talks, hosted, ltHref } from "../data/talks.json";
+
+const newestFirst = [...talks].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Layout title="登壇" description="tariのカンファレンス登壇、LT資料、主催イベントの一覧です。">
+  <header class="page-head"><h1>登壇</h1></header>
+  <div class="talks">
+    <h2 class="section-sub">カンファレンス登壇</h2>
+    {newestFirst.map(talk => (
+      <a class="talk-card" href={talk.slideHref} target="_blank" rel="noopener noreferrer">
+        <p class="talk-date">{talk.date}</p>
+        <span class="work-name">{talk.name}</span>
+        <p class="talk-slide">{talk.slide}</p>
+        <span class="text-link">Docswellで資料を見る</span>
+      </a>
+    ))}
+    <h2 class="section-sub">LT登壇</h2>
+    <p class="lt-more">
+      <a class="text-link" href={ltHref} target="_blank" rel="noopener noreferrer">DocswellでLTのスライド一覧を見る</a>
+    </p>
+    <h2 class="section-sub">主催</h2>
+    {hosted.map(event => (
+      <a class="talk-card" href={event.eventHref} target="_blank" rel="noopener noreferrer">
+        <p class="talk-date">{event.date}</p>
+        <span class="work-name">{event.name}</span>
+      </a>
+    ))}
+  </div>
+</Layout>

@@ -1,0 +1,10 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import WorkCard from "../../components/WorkCard.astro";
+import { getWorks } from "../../works";
+const works = await getWorks();
+---
+<Layout title="作品" description="tariが開発・運営や開発協力をしたWebサイト、Discord BOT、OSSの一覧です。">
+  <header class="page-head"><h1>作品一覧</h1></header>
+  <div class="shelf">{works.map(work => <WorkCard work={work} />)}</div>
+</Layout>

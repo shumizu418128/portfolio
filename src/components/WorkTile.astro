@@ -1,0 +1,24 @@
+---
+import type { Work } from "../works";
+interface Props { work: Work; home?: boolean; detail?: boolean }
+const { work: { data }, home, detail } = Astro.props;
+const Tag = home ? "div" : "a";
+const dest = data.links.find(link => link.primary) ?? data.links[0];
+const label = `${data.name}（${dest.label}）を新しいタブで開く`;
+const attrs = home ? {} : {
+  href: dest.href, target: "_blank", rel: "noopener noreferrer",
+  title: label, "aria-label": label,
+};
+---
+<Tag class:list={["frame", { "detail-frame": detail }]} {...attrs}>
+  <span class="frame-shine" aria-hidden="true"></span>
+  {data.image ? (
+    <img class:list={["shot", { "shot-detail": detail }]} src={data.image}
+         alt={data.imageAlt ?? `${data.name} の画面`} style={{ objectPosition: data.imagePosition }} />
+  ) : (
+    <div class="shot shot-plain">
+      <span class="shot-kind">{data.kind}</span>
+      <span class="shot-name">{data.name}</span>
+    </div>
+  )}
+</Tag>

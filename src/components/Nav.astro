@@ -1,0 +1,21 @@
+---
+import profile from "../data/profile.json";
+
+interface Props { footer?: boolean }
+const { footer = false } = Astro.props;
+const links = [
+  ["/", "自己紹介"],
+  ["/works/", "作品"],
+  ["/talks/", "登壇"],
+  ["/blog/", "ブログ"],
+];
+const { pathname } = Astro.url;
+---
+<nav class={footer ? "footer-nav" : "nav"} aria-label={footer ? "フッター" : "メイン"}>
+  {links.map(([href, label]) => (
+    <a href={href}
+       class:list={{ "is-current": href === "/" ? pathname === href : pathname.startsWith(href) }}
+       aria-current={pathname === href ? "page" : undefined}>{label}</a>
+  ))}
+  <a href={profile.resume} target="_blank" rel="noopener noreferrer">職務経歴書</a>
+</nav>

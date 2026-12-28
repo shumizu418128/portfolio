@@ -1,0 +1,41 @@
+{
+  "name": "tari",
+  "links": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/shumizu418128",
+      "icon": "github.svg"
+    },
+    {
+      "label": "Qiita",
+      "href": "https://qiita.com/tari3210",
+      "icon": "qiita.png"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://twitter.com/tari_3210_",
+      "icon": "twitter.svg"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/tari_3210/",
+      "icon": "instagram.svg"
+    },
+    {
+      "label": "Docswell",
+      "href": "https://www.docswell.com/user/shumizu418128",
+      "icon": "docswell.svg"
+    },
+    {
+      "label": "connpass",
+      "href": "https://connpass.com/user/shumizu418128/",
+      "icon": "connpass.svg"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/haruki-shimizu-290a12318",
+      "icon": "linkedin.svg"
+    }
+  ],
+  "resume": "https://shumizu418128.github.io/resume/"
+}

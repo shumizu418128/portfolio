@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">
+  <defs>
+    <linearGradient id="rim" x2="0.25" y2="1">
+      <stop stop-color="#8991a0"/>
+      <stop offset=".25" stop-color="#333944"/>
+      <stop offset=".62" stop-color="#090a10"/>
+      <stop offset="1" stop-color="#363842"/>
+    </linearGradient>
+    <linearGradient id="pad" x2=".4" y2="1">
+      <stop stop-color="#404651"/>
+      <stop offset=".55" stop-color="#222632"/>
+      <stop offset="1" stop-color="#14161c"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <circle id="led" r="75" transform="rotate(125)" pathLength="360"
+      fill="none" stroke="#ff233b" stroke-width="9"
+      stroke-dasharray="290 70"/>
+  </defs>
+  <circle r="89" fill="#090a10" stroke="url(#rim)" stroke-width="5"/>
+  <use href="#led" filter="url(#glow)" opacity=".65"/>
+  <use href="#led"/>
+  <style>
+    .face { color: #19ff80 }
+    #yellow:target ~ .face { color: #ffda16 }
+    #red:target ~ .face { color: #ff293b }
+  </style>
+  <g id="yellow"/><g id="red"/><g id="green"/>
+  <g class="face" fill="currentColor">
+    <circle r="54" filter="url(#glow)"/>
+    <circle cy="3" r="55" opacity=".55"/>
+    <circle r="54"/>
+    <circle cy="-4" r="47" fill="url(#pad)" stroke="currentColor" stroke-width="1.5"/>
+    <g transform="translate(0 -4)">
+      <path d="M-29-12V12L-9 0Z"/>
+      <path d="M-5 12 5-12" stroke="currentColor" stroke-width="3"/>
+      <circle cx="21" r="10"/>
+    </g>
+  </g>
+</svg>
