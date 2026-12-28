@@ -65,10 +65,12 @@ pnpm preview
 
 [tari3.cc](https://tari3.cc/) は Cloudflare Workers の静的アセット配信を使います。Worker 名は `tari-portfolio` です。公開先は `wrangler.jsonc`、正規 URL は `astro.config.mjs` で指定しています。
 
-初回または認証が切れたときは `pnpm exec wrangler login` でログインします。プレビューを終了し、次のコマンドでビルドと本番への反映を行います。
+Workers Builds で GitHub 連携を有効にすると、`main` への push や PR のマージで自動デプロイが始まります。Cloudflare の `tari-portfolio` でビルド履歴を開き、対象コミットと成功ステータスを確認します。
+
+手動で公開する場合は、初回または認証が切れたときに `pnpm exec wrangler login` でログインします。プレビューを終了し、次のコマンドでビルドと本番への反映を行います。
 
 ```sh
 pnpm run deploy
 ```
 
-公開対象は `dist/` のみです。GitHub への push と本番デプロイは別の操作です。
+公開対象は `dist/` のみです。
