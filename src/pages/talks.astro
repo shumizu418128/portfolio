@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { talks, hosted, ltHref } from "../data/talks.json";
+import MediaCard from "../components/MediaCard.astro";
+import { talks, hosted, ltHref, ltThumbnail } from "../data/talks.json";
 
 const newestFirst = [...talks].sort((a, b) => b.date.localeCompare(a.date));
 ---
@@ -9,23 +10,15 @@ const newestFirst = [...talks].sort((a, b) => b.date.localeCompare(a.date));
   <div class="talks">
     <h2 class="section-sub">カンファレンス登壇</h2>
     {newestFirst.map(talk => (
-      <a class="talk-card" href={talk.slideHref} target="_blank" rel="noopener noreferrer">
-        <p class="talk-date">{talk.date}</p>
-        <span class="work-name">{talk.name}</span>
-        <p class="talk-slide">{talk.slide}</p>
-        <span class="text-link">Docswellで資料を見る</span>
-      </a>
+      <MediaCard variant="talk" title={talk.name} description={talk.slide} date={talk.date}
+        href={talk.slideHref} thumbnail={talk.thumbnail} source="Docswell" />
     ))}
     <h2 class="section-sub">LT登壇</h2>
-    <p class="lt-more">
-      <a class="text-link" href={ltHref} target="_blank" rel="noopener noreferrer">DocswellでLTのスライド一覧を見る</a>
-    </p>
+    <MediaCard variant="talk" title="DocswellでLTのスライド一覧を見る" href={ltHref} thumbnail={ltThumbnail} />
     <h2 class="section-sub">主催</h2>
     {hosted.map(event => (
-      <a class="talk-card" href={event.eventHref} target="_blank" rel="noopener noreferrer">
-        <p class="talk-date">{event.date}</p>
-        <span class="work-name">{event.name}</span>
-      </a>
+      <MediaCard variant="talk" title={event.name} date={event.date}
+        href={event.eventHref} thumbnail={event.thumbnail} source="connpass" />
     ))}
   </div>
 </Layout>

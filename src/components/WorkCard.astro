@@ -1,28 +1,20 @@
 ---
-import type { Work } from "../works";
-import WorkTile from "./WorkTile.astro";
-import Achievements from "./Achievements.astro";
-
-interface Props { work: Work; home?: boolean }
-const { work, home = false } = Astro.props;
-const { data } = work;
-const href = `/works/${work.id}/`;
-// On the home page the entire card is one link. The works index has two destinations.
-const Card = home ? "a" : "article";
-const Caption = home ? "div" : "a";
+interface Props {
+  href: string;
+  split?: boolean;
+  variant?: "work" | "talk" | "blog";
+}
+const { href, split = false, variant = "work" } = Astro.props;
+const Card = split ? "article" : "a";
+const Caption = split ? "a" : "div";
+const external = variant !== "work";
 ---
-<Card class="shelf-item" href={home ? href : undefined}>
-  <WorkTile work={work} home={home} />
-  <Caption class="caption" href={home ? undefined : href}>
-    <span class="work-name">{data.name}</span>
-    {data.achievements && <strong>概要</strong>}
-    <span class="summary">{data.summary}</span>
-    {data.achievements && (
-      <div>
-        <strong>実績</strong>
-        <Achievements items={data.achievements.slice(0, 2)} />
-      </div>
-    )}
-    <span class="work-cta text-link">詳細を見る</span>
+<Card class:list={["shelf-item", external && "media-card", `${variant}-card`]}
+      href={split ? undefined : href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}>
+  <slot name="visual" />
+  <Caption class="caption" href={split ? href : undefined}>
+    <slot />
   </Caption>
 </Card>

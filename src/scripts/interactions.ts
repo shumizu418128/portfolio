@@ -54,7 +54,7 @@ if (!reduced) {
     { passive: true },
   );
 
-  document.querySelectorAll<HTMLElement>(".frame").forEach((frame) => {
+  document.querySelectorAll<HTMLElement>(".frame:not(.media-card .frame)").forEach((frame) => {
     frame.addEventListener("pointermove", (event) => {
       const rect = frame.getBoundingClientRect();
       if (!rect.width || !rect.height) return;

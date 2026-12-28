@@ -53,6 +53,10 @@ links:
 
 `src/data/blog.json` に `title`、`date`、`href` を持つ項目を追加します。日付は `YYYY/MM/DD` 形式で、表示は自動で新しい順になります。媒体名は `src/pages/blog.astro` の `sources` に登録し、未登録の場合はドメイン名を表示します。
 
+### 登壇・ブログのサムネイル
+
+公開先の共有画像を `src/assets/thumbnails/` に保存し、各 JSON の `thumbnail` に拡張子込みのファイル名を指定します。LT 一覧には `ltThumbnail` を使います。画像はビルド時に WebP に変換されます。画像の指定がない場合は Loop Station の画像を表示します。インタビューは `src/data/interviews.json` で管理します。
+
 ## ビルドと公開
 
 ```sh

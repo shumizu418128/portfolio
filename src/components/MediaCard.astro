@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import WorkCard from "./WorkCard.astro";
+
+interface Props {
+  variant: "talk" | "blog";
+  href: string;
+  thumbnail?: string;
+  title: string;
+  date?: string;
+  source?: string;
+  description?: string;
+}
+const { variant, href, thumbnail, title, date, source, description } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>("../assets/thumbnails/*.{jpg,png}");
+const image = thumbnail ? (await images[`../assets/thumbnails/${thumbnail}`]()).default : undefined;
+const width = variant === "blog" ? 320 : 720;
+---
+<WorkCard href={href} variant={variant}>
+  <div slot="visual" class="frame">
+    {image ? <Image class="shot" src={image} alt="" width={Math.min(width, image.width)} format="webp" />
+      : <img class="shot" src="/media/loop-card.png" alt="" loading="lazy" />}
+  </div>
+  {(date || source) && <div class="media-meta">
+    {date && <time class="row-meta" datetime={date.replaceAll("/", "-")}>{date}</time>}
+    {source && <span class="row-source">{source}</span>}
+  </div>}
+  <span class="work-name">{title}</span>
+  {description && <span class="summary">{description}</span>}
+</WorkCard>

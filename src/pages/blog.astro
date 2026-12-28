@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import MediaCard from "../components/MediaCard.astro";
 import posts from "../data/blog.json";
 import interviews from "../data/interviews.json";
 
@@ -8,38 +9,19 @@ const sources: Record<string, string> = {
   "mobilus.hatenablog.com": "MOBILUS TECH BLOG",
   "note.com": "vottia公式note",
 };
-const newestFirst = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-const interviewsNewestFirst = [...interviews].sort((a, b) => b.date.localeCompare(a.date));
+const sections = [{ heading: "", items: posts }, { heading: "インタビュー", items: interviews }];
 ---
-<Layout title="ブログ" description="tariがQiitaとMOBILUS TECH BLOGで公開した記事の一覧です。">
+<Layout title="ブログ" description="tariが公開したブログ記事とインタビューの一覧です。">
   <header class="page-head"><h1>ブログ</h1></header>
-  <ul class="blog-list">
-    {newestFirst.map(post => {
-      const host = new URL(post.href).hostname;
-      return (
-        <li>
-          <a class="row-link" href={post.href} target="_blank" rel="noopener noreferrer">
-            <time class="row-meta" datetime={post.date.replaceAll("/", "-")}>{post.date}</time>
-            <span class="row-source">{sources[host] ?? host}</span>
-            <span class="row-title">{post.title}</span>
-          </a>
-        </li>
-      );
-    })}
-  </ul>
-  <h2 class="section-sub blog-interviews-head">インタビュー</h2>
-  <ul class="blog-list">
-    {interviewsNewestFirst.map(item => {
-      const host = new URL(item.href).hostname;
-      return (
-        <li>
-          <a class="row-link" href={item.href} target="_blank" rel="noopener noreferrer">
-            <time class="row-meta" datetime={item.date.replaceAll("/", "-")}>{item.date}</time>
-            <span class="row-source">{sources[host] ?? host}</span>
-            <span class="row-title">{item.title}</span>
-          </a>
-        </li>
-      );
-    })}
-  </ul>
+  {sections.map(({ heading, items }) => (
+    <>
+      {heading && <h2 class="blog-interviews-head">{heading}</h2>}
+      <ul class="blog-list">
+        {[...items].sort((a, b) => b.date.localeCompare(a.date)).map(post => {
+          const host = new URL(post.href).hostname;
+          return <li><MediaCard variant="blog" {...post} source={sources[host] ?? host} /></li>;
+        })}
+      </ul>
+    </>
+  ))}
 </Layout>

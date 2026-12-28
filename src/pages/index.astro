@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import WorkCard from "../components/WorkCard.astro";
+import WorkItem from "../components/WorkItem.astro";
 import profile from "../data/profile.json";
 import { getWorks } from "../works";
 const works = await getWorks();
@@ -25,6 +25,6 @@ const works = await getWorks();
     <div class="section-head">
       <div class="section-title-row"><h2 class="section-title">作品一覧</h2></div>
     </div>
-    <div class="shelf">{works.map(work => <WorkCard work={work} home />)}</div>
+    <div class="shelf">{works.map(work => <WorkItem work={work} home />)}</div>
   </div>
 </Layout>
