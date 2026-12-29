@@ -4,7 +4,7 @@ name: denwa-sts
 year: "2026"
 yearLabel: 2026年
 kind: 電話アプリ
-summary: Asterisk ARI 経由で着信音声を扱い、Gemma 4 E4B で応答を生成して読み上げる音声 STS 電話アプリです。
+summary: 電話をかけると、ずんだもんが応答する音声対話（STS）アプリです。Asterisk ARI を通じて相手の声を受け取り、Gemma 4 E4B が生成した返事を読み上げます。
 links:
   - label: GitHub repository
     href: https://github.com/shumizu418128/denwa-sts
@@ -17,18 +17,18 @@ links:
 
 ## 概要
 
-出向先で PBX（電話サーバー）の設計を担当することになり、専門用語や処理の流れを体で覚えるために制作しました。東京広域電話網のコミュニティに参加し、自宅環境に Asterisk と連携する電話サーバーを立てています。
+出向先で PBX（電話サーバー）の設計を担当することになりました。専門用語や処理の流れを体で覚えたくて作ったのが、このアプリです。東京広域電話網のコミュニティに参加し、自宅に Asterisk と連携する電話サーバーを立てています。
 
-電話をかけると、ずんだもんが応答します。応答の中身は Gemma 4 E4B（`llama-server` の `/v1/chat/completions` に音声を渡してテキストを得る）です。
+電話をかけると、ずんだもんが応答します。`llama-server` の `/v1/chat/completions` に通話の音声を渡すと、Gemma 4 E4B が返事をテキストで生成します。
 
 ## 仕組み
 
-Go で書いた `denwa-sts` が Asterisk ARI の WebSocket で着信イベントを受け取り、通話ごとにセッションを起動します。ExternalMedia とブリッジで RTP 音声を受信し、VAD で発話区間を切り出して STS 応答へ渡します。
+Go で書いた `denwa-sts` は Asterisk ARI の WebSocket で着信の通知を受け取り、通話ごとにセッションを開始します。ExternalMedia とブリッジを使って RTP で音声を受け取り、VAD で相手が話している部分だけを切り出して Gemma 4 E4B に渡します。
 
-返答テキストは断片ごとに読み上げを始め、文字生成・音声合成・RTP 送出を channel でつなぎ、最初の一文ができたらすぐ音声化して待ち時間を短くしています。日本語は VOICEVOX（ずんだもん）、英語は Piper で合成し、文字種に応じて切り替えます。
+通話中の待ち時間を短くするため、最初の一文ができたらすぐに読み上げを始めます。テキストの生成、音声合成、RTP での音声の送信を Go の channel でつなぎ、返事を少しずつ読み上げる仕組みです。文字の種類に応じて、日本語には VOICEVOX（ずんだもん）、英語には Piper を使います。
 
 ## 発表
 
-[COEFL Go-JP #5](https://gophers-ex.connpass.com/event/412782/) で「新卒4ヶ月、出向。Goで電話を作ることになりました」と題して、出向と PBX 学習の経緯、このアプリのデモ、goroutine と channel を使った並行処理の話をしました。英語版スライドも公開しています。
+[COEFL Go-JP #5](https://gophers-ex.connpass.com/event/412782/) で「新卒4ヶ月、出向。Goで電話を作ることになりました」と題して登壇しました。出向を機に PBX を学び始めた経緯を話し、アプリのデモを交えて goroutine と channel を使った並行処理を紹介しました。英語版のスライドも公開しています。
 
-[golang.tokyo #45](https://golangtokyo.connpass.com/event/405552/) では同じ COEFL 登壇の予告として触れています。
+[golang.tokyo #45](https://golangtokyo.connpass.com/event/405552/) でも、COEFL Go-JP #5 での発表を予告した際にこのアプリを紹介しました。

@@ -4,7 +4,7 @@ import WorkItem from "../../components/WorkItem.astro";
 import { getWorks } from "../../works";
 const works = await getWorks();
 ---
-<Layout title="作品" description="tariが開発・運営や開発協力をしたWebサイト、Discord BOT、OSSの一覧です。">
+<Layout title="作品" description="tariが開発や運営に携わったWebサイト、アプリ、Discord BOT、OSSを紹介します。">
   <header class="page-head"><h1>作品一覧</h1></header>
   <div class="shelf">{works.map(work => <WorkItem work={work} />)}</div>
 </Layout>

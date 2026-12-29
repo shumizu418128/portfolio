@@ -4,7 +4,7 @@ name: polimoney
 year: ""
 yearLabel: contributor
 kind: OSS
-summary: 政治資金の見える化ダッシュボード。contributor として参加。
+summary: 政治資金の流れを可視化するダッシュボードです。コントリビューターとして開発に参加しました。
 image: /media/polimoney.png
 imageAlt: polimoney のプロジェクトページ
 imagePosition: top center
@@ -18,8 +18,8 @@ links:
     href: https://polimoney.dd2030.org/
 ---
 
-デジタル民主主義 2030 のプロジェクトです。政治資金の見える化ダッシュボードを開発しています。
+デジタル民主主義 2030 では、政治資金の流れを可視化するダッシュボード「polimoney」を開発しています。
 
-contributor として、複数回 PR を作成しました。
+コントリビューターとして、これまでに複数回プルリクエストを作成しました。
 
-コミュニティは政治的中立を宣言し、政治をより良い形に進化させることを目指しています。
+デジタル民主主義 2030 のコミュニティは政治的中立を宣言し、政治をより良くすることを目指しています。

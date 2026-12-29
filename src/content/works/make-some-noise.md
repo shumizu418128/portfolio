@@ -4,16 +4,16 @@ name: make some noise!
 year: "2021"
 yearLabel: 2021年から
 kind: Discord BOT
-summary: Beatbox コミュニティ Discord サーバーの運営 BOT。
+summary: ビートボックスのコミュニティ「あつまれ！　ビートボックスの森」の運営を支える Discord BOT です。チャットでの発言を解析して返事を作ります。
 links:
   - label: GitHub repository
     href: https://github.com/shumizu418128/make_some_noise
 ---
 
-Beatbox コミュニティ Discord サーバー「あつまれ！　ビートボックスの森」の運営 BOT です。
+ビートボックスのコミュニティ「あつまれ！　ビートボックスの森」の Discord サーバーを運営するために作った BOT です。
 
-サーバー加入、VC 接続、サーバー内でのチャットなどのイベントを処理します。
+ユーザーがサーバーに参加したときや、ボイスチャンネル（VC）に接続したとき、チャットに投稿したときなどに動作します。
 
-ユーザーの発言を解析し、返答を生成します。BATTLE STADIUM とビト森杯の機能もあります。
+チャットではユーザーの発言を解析して返事を作ります。BATTLE STADIUM とビト森杯の機能も備えています。
 
-開発はほとんど行われていませんが、運用は続いています。2026年に Heroku 無料枠を使い切ったため、Heroku での運用は終了しました。
+2026年に Heroku の無料枠を使い切ったため、Heroku での運用は終了しました。現在はほとんど開発していませんが、BOT の運用は続けています。

@@ -7,16 +7,16 @@ kind: Discord BOT
 image: /media/bitomori.jpg
 imageAlt: 第3回ビト森杯 supported by Japan Loopstation Community の配信サムネイル
 showFullImage: true
-summary: ビト森杯の参加受付と問い合わせを担当する BOT。
+summary: ビト森杯への参加申し込みや問い合わせを受け付ける Discord BOT です。設定画面の画像から、ノイズキャンセリングがオフかどうかも確認します。
 links:
   - label: GitHub repository
     href: https://github.com/shumizu418128/beatbox_forest_image
 ---
 
-make some noise! とは別に、イベント「ビト森杯」の運営用 BOT を制作しました。
+イベント「ビト森杯」の運営用に、make some noise! とは別の BOT を作りました。
 
-イベント参加受付と問い合わせ窓口などの事務手続きを担当します。
+参加申し込みや問い合わせの受付など、運営に必要な事務手続きを担います。
 
-ノイズキャンセリングをオフにできているかを、設定画像の分析で確認します。当時は ChatGPT がなかったため、OpenCV と Tesseract OCR で画像分析プログラムを作りました。
+ノイズキャンセリングがオフになっているかどうかは、設定画面の画像から判定します。当時はまだ ChatGPT がなかったので、OpenCV と Tesseract OCR を使って画像を解析するプログラムを書きました。
 
-次回開催のめどが立たず、開発は停止しています。
+次回の開催のめどが立たないため、現在は開発を止めています。
