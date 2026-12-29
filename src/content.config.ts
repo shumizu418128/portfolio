@@ -18,6 +18,7 @@ const works = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     imagePosition: z.string().optional(),
+    showFullImage: z.boolean().optional(),
     achievements: z.array(z.union([
       z.string(),
       z.object({ label: z.string(), value: z.string(), suffix: z.string() }),

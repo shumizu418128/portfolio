@@ -13,7 +13,7 @@ const attrs = home ? {} : {
 <Tag class:list={["frame", { "detail-frame": detail }]} {...attrs}>
   <span class="frame-shine" aria-hidden="true"></span>
   {data.image ? (
-    <img class:list={["shot", { "shot-detail": detail }]} src={data.image}
+    <img class:list={["shot", { "shot-detail": detail, "shot-full": data.showFullImage }]} src={data.image}
          alt={data.imageAlt ?? `${data.name} の画面`} style={{ objectPosition: data.imagePosition }} />
   ) : (
     <div class="shot shot-plain">

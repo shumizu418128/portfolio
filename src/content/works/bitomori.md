@@ -4,6 +4,9 @@ name: ビト森杯運営BOT
 year: "2021"
 yearLabel: 2021年から
 kind: Discord BOT
+image: /media/bitomori.jpg
+imageAlt: 第3回ビト森杯 supported by Japan Loopstation Community の配信サムネイル
+showFullImage: true
 summary: ビト森杯の参加受付と問い合わせを担当する BOT。
 links:
   - label: GitHub repository

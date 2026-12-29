@@ -388,6 +388,11 @@ h2 {
   transform: scale(1.035);
 }
 
+.frame .shot-full {
+  height: auto;
+  transform: none;
+}
+
 .shot-plain {
   position: relative;
   display: flex;
