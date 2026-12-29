@@ -4,6 +4,9 @@ name: 気合い住所パーサー
 year: "2026"
 yearLabel: 2026年
 kind: Web アプリ
+image: /media/if-address.png
+imageAlt: 府中市宮西町2-24を東京都府中市の住所として解析し、地図上に位置を表示した画面
+showFullImage: true
 summary: 約27万個の if 文で日本の住所や郵便番号を分解し、候補地を OpenStreetMap に表示します。
 links:
   - label: 住所を入力して試す
