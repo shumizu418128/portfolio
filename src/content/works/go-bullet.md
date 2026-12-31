@@ -1,5 +1,5 @@
 ---
-order: 70
+order: 20
 name: GO BULLET
 year: "2026"
 yearLabel: 2026年

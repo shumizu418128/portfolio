@@ -1,5 +1,5 @@
 ---
-order: 50
+order: 80
 name: denwa-sts
 year: "2026"
 yearLabel: 2026年

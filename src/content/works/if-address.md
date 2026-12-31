@@ -1,5 +1,5 @@
 ---
-order: 60
+order: 30
 name: 気合い住所パーサー
 year: "2026"
 yearLabel: 2026年

@@ -1,5 +1,5 @@
 ---
-order: 80
+order: 40
 name: 気合い英語→カタカナ変換
 year: "2026"
 yearLabel: 2026年
