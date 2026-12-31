@@ -4,6 +4,9 @@ name: GO BULLET
 year: "2026"
 yearLabel: 2026年
 kind: ブラウザゲーム
+image: /media/go-bullet.png
+imageAlt: GO BULLET の第1ラウンド試合画面。駐車場マップで赤と青が拠点を争い、実況字幕が表示されている
+imagePosition: center
 summary: サーバーなしで遊べる観戦型シューティングゲームです。試合の計算・保存・実況の読み上げはすべて遊ぶ人のブラウザの中で行い、赤チームへの文章指示だけ Cloudflare Workers 経由で外部 API に送ります。
 links:
   - label: 公開サイト

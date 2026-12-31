@@ -4,6 +4,9 @@ name: 気合い英語→カタカナ変換
 year: "2026"
 yearLabel: 2026年
 kind: Web アプリ
+image: /media/kiai-katakana.png
+imageAlt: 気合い英語→カタカナ変換で「Where is the nearest station?」をカタカナに変換した画面
+imagePosition: top center
 summary: 英語を入力するとカタカナに変換するページです。424,416語の辞書に載っている語はその読みを使い、載っていない語は綴りと発音規則から推測します。変換はすべてブラウザ内で行い、入力した文章はサーバーに送りません。
 links:
   - label: 変換ページを開く
