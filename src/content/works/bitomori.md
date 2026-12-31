@@ -1,5 +1,5 @@
 ---
-order: 30
+order: 60
 name: ビト森杯運営BOT
 year: "2021"
 yearLabel: 2021年から
