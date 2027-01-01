@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import TechStackLogos from "../components/TechStackLogos.astro";
 import WorkItem from "../components/WorkItem.astro";
 import profile from "../data/profile.json";
 import { getWorks } from "../works";
@@ -11,6 +12,7 @@ const works = await getWorks();
       <img class="avatar" src="/media/tari.jpg" alt="" width="120" height="120" />
       <h1 class="hero-name">{profile.name}</h1>
       <p class="hero-tagline">{profile.headline}</p>
+      <TechStackLogos />
       <ul class="links">
         {profile.links.map(link => (
           <li>
