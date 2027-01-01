@@ -713,7 +713,20 @@ h2 {
     font-size: 16px;
   }
 
+  .hero-name {
+    margin: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-tagline {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
   .tech-stack {
+    grid-column: 1;
+    grid-row: 3;
     gap: 12px;
     margin-bottom: 16px;
   }
@@ -766,16 +779,14 @@ h2 {
   .avatar {
     width: 72px;
     height: 72px;
+    grid-column: 2;
     grid-row: 1;
   }
 
   .links {
     grid-column: 1 / -1;
+    grid-row: 4;
     margin-top: 12px;
-  }
-
-  .hero-name {
-    margin: 0;
   }
 }
 
