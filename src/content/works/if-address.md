@@ -14,6 +14,8 @@ links:
     primary: true
   - label: GitHub repository
     href: https://github.com/shumizu418128/if-address
+  - label: 製品紹介スライド
+    href: https://www.docswell.com/s/shumizu418128/56N3Y8-2026-12-30-235403
 ---
 
 ## 「府中市」は東京都？ 広島県？
